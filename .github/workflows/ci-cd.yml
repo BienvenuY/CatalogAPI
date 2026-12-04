@@ -27,4 +27,15 @@ jobs:
 
       # 3. Restauration des dépendances NuGet
       - name: Restore dependencies
-        run: dotnet restore src/ProductCatalog.Api/Pr
+        run: dotnet restore src/ProductCatalog.Api/ProductCatalog.Api.csproj
+
+      # 4. Compilation en mode Release sans re-restaurer
+      - name: Build solution
+        run: dotnet build src/ProductCatalog.Api/ProductCatalog.Api.csproj --configuration Release --no-restore
+
+      # 5. Tests unitaires
+      - name: Run Unit Tests
+        run: >
+          dotnet test tests/ProductCatalog.Tests/ProductCatalog.Tests.csproj
+          --filter "FullyQualifiedName~ProductUnitTests"
+          --configuration Release
