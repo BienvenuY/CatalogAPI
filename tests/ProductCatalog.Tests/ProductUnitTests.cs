@@ -17,8 +17,10 @@ public class ProductUnitTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly WebApplicationFactory<Program> _factory;
 
-    public ProductUnitTests(WebApplicationFactory<Program> factory)
+ public ProductUnitTests(WebApplicationFactory<Program> factory)
 {
+    var dbName = "UnitTestingDb_" + Guid.NewGuid();
+
     _factory = factory.WithWebHostBuilder(builder =>
     {
         builder.UseEnvironment("Testing");
@@ -30,9 +32,7 @@ public class ProductUnitTests : IClassFixture<WebApplicationFactory<Program>>
             services.RemoveAll<AppDbContext>();
 
             services.AddDbContext<AppDbContext>(options =>
-            {
-                options.UseInMemoryDatabase("UnitTestingDb_" + Guid.NewGuid());
-            });
+                options.UseInMemoryDatabase(dbName));
         });
     });
 }
